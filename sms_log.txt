@@ -1,1 +1,4 @@
 2026-11-13 04:24:59.391847 | TO: 233240352335 | MSG: CHW Referral GH-003: Reindorf Nana Koduah Senoir from Makro - Fever. Serious: True.
+2026-11-13 06:35:27.640337 | TO: 233240352335 | MSG: CHW Referral GH-005: Reindorf Nana Koduah Junior from Tepa - Kwashiorkor. Serious: False.
+2026-11-14 00:21:16.113954 | TO: 233240352335 | MSG: CHW Referral GH-003: Reindorf Nana Koduah Senoir from Makro - Fever. Serious: True.
+2026-11-14 07:51:24.844712 | TO: 233240352335 | MSG: CHW Referral GH-006: Desmond from Abuakwa - STDS. Serious: True.

@@ -1,0 +1,114 @@
+{% extends "admin/base.html" %}
+{% block extrastyle %}
+<style>
+  body {
+    background: linear-gradient(rgba(255,255,255,0.45), rgba(255,255,255,0.45)), url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1600&auto=format&fit=crop') !important;
+    background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; background-attachment: fixed !important;
+    color: #1a2a3a !important;
+  }
+  #content, #content-main, #container { background: transparent !important; }
+
+  /* ===== TOP ===== */
+  #header {
+    background: linear-gradient(90deg, #0f766e 0%, #0e7490 50%, #1a2a3a 100%) !important;
+    padding: 18px 22px !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4), inset 0 -3px 0 #f59e0b !important;
+    display: flex !important; flex-wrap: wrap !important;
+    justify-content: space-between !important; align-items: center !important;
+  }
+  #header h1, #header h1 a { color: #fff !important; font-size: 26px !important; font-weight: 900 !important; text-shadow: 0 3px 6px rgba(0,0,0,0.4) !important; }
+  #header #branding { width: 100% !important; }
+  #chw-subtitle { color: #fef3c7 !important; font-size: 13px !important; font-weight: 700 !important; margin-top: 2px; letter-spacing: 1px; }
+
+  /* BLUE BAR - WHOLE LETTERING INSIDE HERE */
+  #chw-bar {
+    background: #0a1a33 !important; background-color: #0a1a33 !important;
+    color: #fff !important; text-align: center !important;
+    padding: 13px 14px !important; font-size: 14px !important; font-weight: 800 !important;
+    border: none !important; border-radius: 0 !important;
+    width: 100% !important; max-width: 100% !important;
+  }
+
+  /* WELCOME + VIEW SITE + CHANGE PASSWORD + LOG OUT - KEPT, BELOW BLUE BAR */
+  #header #user-tools {
+    display: block !important; visibility: visible !important;
+    width: 100% !important; background: #fef3c7 !important; background-color: #fef3c7 !important;
+    color: #92400e !important; text-align: right !important;
+    padding: 10px 18px !important; margin-top: 0 !important;
+    border-bottom: 3px solid #f59e0b !important; box-sizing: border-box !important;
+  }
+  #header #user-tools a {
+    display: inline-block !important; visibility: visible !important;
+    color: #92400e !important; font-weight: 900 !important; margin-left: 12px !important;
+  }
+
+  #content h1 { color: #0f766e !important; font-size: 28px !important; font-weight: 900 !important; text-shadow: 0 2px 0 #fff !important; }
+
+  #changelist-filter, #changelist .filter, div#changelist-filter {
+    background: #0a1a33 !important; background-color: #0a1a33 !important;
+    border-radius: 16px !important; border: 2px solid #0e7490 !important;
+    box-shadow: 0 15px 35px rgba(10,26,51,0.6) !important; overflow: hidden !important;
+  }
+  #changelist-filter h2 { background: linear-gradient(90deg, #0f766e, #0284c7) !important; color: #fff !important; padding: 16px !important; font-size: 18px !important; font-weight: 900 !important; margin: 0 !important; }
+  #changelist-filter h3 { color: #7dd3fc !important; font-weight: 900 !important; font-size: 14px !important; }
+  #changelist-filter a, #changelist-filter ul li a { color: #fff !important; font-weight: 600 !important; font-size: 14px !important; text-decoration: underline !important; }
+  #changelist-filter a:hover { color: #fbbf24 !important; }
+  #changelist-filter a.selected { color: #22ff88 !important; font-weight: 900 !important; }
+  #changelist-filter ul { background: #0a1a33 !important; }
+  .messagelist li, ul.messagelist li { background: #16a34a !important; color: #fff !important; font-weight: 800 !important; font-size: 15px !important; padding: 14px 18px !important; border-radius: 10px !important; margin: 10px 0 !important; }
+  #toolbar, #changelist #toolbar { background: #0f766e !important; padding: 15px !important; border-radius: 12px 12px 0 0 !important; border: none !important; }
+  #toolbar input[type=text], #changelist-search input[type=text] { background: #fff !important; color: #1a2a3a !important; border: 2px solid #f59e0b !important; padding: 10px !important; font-size: 15px !important; font-weight: 600 !important; border-radius: 8px !important; }
+  #toolbar input[type=submit], #changelist-search input[type=submit] { background: #f59e0b !important; color: #1a2a3a !important; font-weight: 900 !important; border-radius: 20px !important; padding: 10px 25px !important; }
+  .actions, #changelist .actions { background: #0a1a33 !important; background-color: #0a1a33 !important; color: #fff !important; padding: 15px !important; border: none !important; }
+  .actions label, .actions span { color: #fff !important; font-weight: 800 !important; font-size: 14px !important; }
+  .actions select { background: #fff !important; color: #1a2a3a !important; font-weight: 700 !important; padding: 8px !important; border-radius: 8px !important; border: 2px solid #f59e0b !important; }
+  .actions select option { background: #fff !important; color: #1a2a3a !important; font-weight: 600 !important; }
+  .actions button, .actions input[type=submit] { background: #0f766e !important; color: #fff !important; font-weight: 900 !important; border-radius: 20px !important; padding: 10px 25px !important; }
+  #changelist table, .module table { background: #fff !important; }
+  #changelist table thead th, .module table thead th, #result_list thead th { background: #0f766e !important; color: #fff !important; font-size: 13px !important; font-weight: 900 !important; padding: 14px 10px !important; text-transform: uppercase !important; }
+  #changelist table thead th a, #result_list thead th a { color: #fff !important; }
+  #result_list tbody th, #changelist table tbody th, #result_list tbody tr th { background: #fff !important; background-color: #fff !important; color: #1a2a3a !important; font-size: 15px !important; font-weight: 800 !important; padding: 14px 10px !important; border: none !important; }
+  #result_list tbody tr:nth-child(even) th { background: #f0fdfa !important; background-color: #f0fdfa !important; }
+  #result_list tbody th a, #changelist table tbody th a { background: transparent !important; color: #1d4ed8 !important; font-weight: 800 !important; font-size: 15px !important; }
+  #changelist table tbody td, #result_list tbody td, .module table td { background: #fff !important; background-color: #fff !important; color: #1a2a3a !important; font-size: 14px !important; font-weight: 600 !important; padding: 14px 10px !important; border: none !important; }
+  #changelist table tbody tr:nth-child(even) td { background: #f0fdfa !important; background-color: #f0fdfa !important; }
+  #changelist table tbody td a, #result_list tbody td a { background: transparent !important; color: #1d4ed8 !important; font-weight: 800 !important; font-size: 15px !important; }
+  .paginator { background: #fff !important; color: #1a2a3a !important; padding: 15px !important; font-weight: 700 !important; border-radius: 0 0 12px 12px !important; }
+  .paginator a { color: #0f766e !important; font-weight: 900 !important; }
+  .module, .dashboard .module { background: #fff !important; border-radius: 16px !important; overflow: hidden !important; box-shadow: 0 15px 35px rgba(0,0,0,0.35) !important; border: 1px solid #e2e8f0 !important; }
+  .module h2, .module caption, .inline-group h2 { background: linear-gradient(90deg, #0f766e, #0e7490) !important; color: #fff !important; padding: 14px 16px !important; font-size: 15px !important; font-weight: 900 !important; }
+  #content-related { background: #fff !important; box-shadow: 0 20px 40px rgba(0,0,0,0.4) !important; border: 2px solid #0f766e !important; border-radius: 18px !important; }
+  #content-related h2 { background: linear-gradient(90deg, #0f766e, #14b8a6, #f59e0b) !important; color: #fff !important; padding: 16px !important; font-size: 18px !important; font-weight: 900 !important; }
+  #content-related h3 { color: #0f766e !important; font-weight: 900 !important; }
+  #content-related .actionlist li a { color: #1d4ed8 !important; font-weight: 700 !important; }
+  #content-related .actionlist li .mini { color: #475569 !important; }
+  .button, input[type=submit], .submit-row input { background: #0f766e !important; border-radius: 25px !important; padding: 12px 25px !important; border: none !important; font-weight: 800 !important; }
+  body.login { background: linear-gradient(135deg, rgba(15,118,110,0.85), rgba(26,42,58,0.85)), url('https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1600&auto=format&fit=crop') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+  body.login #container { background: rgba(255,255,255,0.95) !important; border-radius: 20px !important; }
+  body.login #content { background: transparent !important; }
+  body.login #header { background: linear-gradient(90deg, #0f766e, #1a2a3a) !important; border-radius: 20px 20px 0 0 !important; }
+  body.login #header #user-tools { background: transparent !important; text-align: center !important; }
+  #chw-footer { text-align: center; padding: 18px 10px 25px 10px; margin-top: 30px; color: #16a34a !important; font-size: 14px; font-weight: 700; }
+  #chw-footer .big { font-size: 20px; font-weight: 900; color: #16a34a !important; display: block; margin-bottom: 8px; }
+  #chw-footer .group { color: #15803d !important; font-weight: 900; }
+  #chw-footer .phone { color: #16a34a !important; font-weight: 800; }
+  body.login #chw-footer { position: fixed !important; left: 0 !important; right: 0 !important; bottom: 12px !important; width: 100vw !important; box-sizing: border-box !important; z-index: 9999 !important; margin: 0 !important; padding: 10px 8px !important; color: #ffffff !important; font-size: 15px !important; line-height: 1.6 !important; text-align: center !important; text-shadow: 0 2px 8px rgba(0,0,0,0.9) !important; }
+  body.login #chw-footer .big { color: #ffffff !important; }
+  body.login #chw-footer .group { color: #22ff88 !important; }
+  body.login #chw-footer .phone { color: #22ff88 !important; }
+</style>
+{% endblock %}
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">Django administration</a></h1>
+<div id="chw-subtitle">🏥 COMMUNITY HEALTH REFERRAL TRACKER</div>
+{% endblock %}
+{% block nav-global %}
+<div id="chw-bar">🏥 Django administration &nbsp;|&nbsp; Community Health Worker Referral Tracker &nbsp;•&nbsp; Connecting Communities, Saving Lives</div>
+{% endblock %}
+{% block footer %}
+<div id="chw-footer">
+  <span class="big">CHW Referral Tracker</span>
+  Developed By <span class="group">GROUP 5</span> &nbsp; <span class="phone">📞 0240352335 &nbsp;|&nbsp; 💬 0240352335</span> &nbsp; © 2026
+</div>
+{{ block.super }}
+{% endblock %}
