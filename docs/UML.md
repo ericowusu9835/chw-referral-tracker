@@ -7,6 +7,7 @@ Actor: Community Health Worker (CHW)
 - CHW -> Update Status
 - CHW -> Add Medicine
 - System -> Send SMS to Clinic
+- Send whatspp messages to nurses
 
 ## Class Diagram
 Referral
@@ -35,3 +36,4 @@ Prescription
 3. System calls Arkesel SMS API
 4. Clinic receives SMS
 5. System shows success page
+6. nurses receives WhatsApp messages
